@@ -1,270 +1,129 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My App Portfolio</title>
-    <meta name="description" content="Explore my collection of innovative mobile applications">
-    <meta name="keywords" content="app development,mobile apps,TargetDay,productivity">
-    
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.png" type="image/x-icon">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            color: #333;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 60px;
-            padding: 40px 0;
-        }
-
-        .header h1 {
-            font-size: 3rem;
-            color: white;
-            margin-bottom: 20px;
-            font-weight: 700;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .header p {
-            font-size: 1.2rem;
-            color: rgba(255,255,255,0.9);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .apps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-bottom: 60px;
-        }
-
-        .app-card {
-            background: white;
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .app-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-
-        .app-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-        }
-
-        .app-icon {
-            width: 100px;
-            height: 100px;
-            border-radius: 22px;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: white;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-            position: relative;
-        }
-
-        /* TargetDay specific icon styling */
-        .targetday-icon {
-            background: #000000;
-            position: relative;
-        }
-
-        .targetday-icon::after {
-            content: 'D';
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            font-weight: 300;
-            font-size: 3.5rem;
-            background: linear-gradient(135deg, #50E3C2 0%, #4A90E2 50%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .app-name {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: #333;
-        }
-
-        .app-description {
-            color: #666;
-            margin-bottom: 20px;
-            line-height: 1.5;
-        }
-
-        .app-tags {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .tag {
-            background: #f0f0f0;
-            color: #666;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-        }
-
-        .learn-more-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 25px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .learn-more-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        .footer {
-            text-align: center;
-            padding: 40px 0;
-            color: rgba(255,255,255,0.8);
-        }
-
-        .social-links {
-            margin-top: 20px;
-        }
-
-        .social-links a {
-            color: rgba(255,255,255,0.8);
-            text-decoration: none;
-            margin: 0 15px;
-            font-size: 1.5rem;
-            transition: color 0.3s ease;
-        }
-
-        .social-links a:hover {
-            color: white;
-        }
-
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2rem;
-            }
-            
-            .apps-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            
-            .app-card {
-                padding: 20px;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1013">
+  <meta name="description" content="沙漏是为 iPhone 和 iPad 设计的时间记录工具。按分类计时，回看投入，跟踪时长目标，也记下值得期待的日子。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="沙漏 · 时间与日子">
+  <meta property="og:description" content="记录当下，回看投入，记住重要的日子。">
+  <meta property="og:url" content="https://femery.github.io/">
+  <meta property="og:image" content="https://femery.github.io/images/sands/hourglass.webp">
+  <link rel="canonical" href="https://femery.github.io/">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="sands/site.css">
+  <script src="sands/preview.js" defer></script>
+  <title>沙漏 · 时间与日子</title>
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <h1>My App Portfolio</h1>
-            <p>Explore my collection of innovative applications, each crafted with attention to user experience and technical excellence</p>
-        </header>
-
-        <div class="apps-grid">
-            <!-- TargetDay App -->
-            <div class="app-card" onclick="window.location.href='target_day/targetday.html'">
-                <div class="app-icon targetday-icon"></div>
-                <h2 class="app-name">TargetDay</h2>
-                <p class="app-description">
-                    A powerful goal management and time planning application designed to help users organize their time effectively and achieve their objectives.
-                </p>
-                <div class="app-tags">
-                    <span class="tag">Productivity</span>
-                    <span class="tag">Time Management</span>
-                    <span class="tag">Goal Tracking</span>
-                </div>
-                <a href="target_day/targetday.html" class="learn-more-btn">Learn More</a>
-            </div>
-
-            <!-- Coming Soon App -->
-            <div class="app-card" style="opacity: 0.6;">
-                <div class="app-icon" style="background: linear-gradient(135deg, #50E3C2 0%, #4A90E2 100%);">
-                    <span style="font-size: 3rem;">🚀</span>
-                </div>
-                <h2 class="app-name">Coming Soon</h2>
-                <p class="app-description">
-                    More exciting applications are currently in development. Stay tuned for updates...
-                </p>
-                <div class="app-tags">
-                    <span class="tag">Coming Soon</span>
-                </div>
-            </div>
-        </div>
-
-        <footer class="footer">
-            <p>&copy; 2024 My App Portfolio. All rights reserved.</p>
-            <div class="social-links">
-                <a href="https://github.com/femery" target="_blank" title="GitHub">📱</a>
-                <a href="mailto:superlargewatermelon@gmail.com" title="Contact Me">📧</a>
-                <a href="#" title="More Info">ℹ️</a>
-            </div>
-        </footer>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="沙漏首页">
+        <img src="favicon.png" width="44" height="44" alt="">
+        沙漏
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#features">功能</a>
+        <a href="sands/">技术支持</a>
+        <a href="sands/privacy.html">隐私政策</a>
+      </nav>
     </div>
+  </header>
 
-    <script>
-        // Add interactive effects
-        document.addEventListener('DOMContentLoaded', function() {
-            const appCards = document.querySelectorAll('.app-card');
-            
-            appCards.forEach(card => {
-                card.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-10px) scale(1.02)';
-                });
-                
-                card.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0) scale(1)';
-                });
-            });
-        });
-    </script>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-art" src="images/sands/hourglass.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="wrap hero-body">
+        <div class="hero-copy">
+          <h1 id="hero-title">让时间<span>有迹可循。</span></h1>
+          <p class="hero-description">记录当下，回看投入，记住重要的日子。</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#features">了解功能 <span aria-hidden="true">↘</span></a>
+            <span class="platforms">为 iPhone 与 iPad 设计</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase" id="features" aria-labelledby="features-title" data-preview>
+      <div class="wrap showcase-layout">
+        <div class="showcase-copy">
+          <h2 id="features-title">时间花在哪，<wbr>一眼看清</h2>
+          <div class="preview-tabs" role="tablist" aria-label="沙漏功能">
+            <button id="tab-record" type="button" role="tab" aria-controls="feature-record" aria-selected="true" data-screen="screen-record">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5l3 2m-3 6a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM9 2h6m4 4 1.5-1.5"/></svg>
+              记录
+            </button>
+            <button id="tab-review" type="button" role="tab" aria-controls="feature-review" aria-selected="false" tabindex="-1" data-screen="screen-review">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 3a9 9 0 1 0 10 10H11V3Zm3 0v7h7a9 9 0 0 0-7-7Z"/></svg>
+              回顾
+            </button>
+            <button id="tab-goal" type="button" role="tab" aria-controls="feature-goal" aria-selected="false" tabindex="-1" data-screen="screen-goal">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+              目标
+            </button>
+            <button id="tab-days" type="button" role="tab" aria-controls="feature-days" aria-selected="false" tabindex="-1" data-screen="screen-days">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg>
+              日子
+            </button>
+          </div>
+          <div class="preview-summaries">
+            <div class="preview-summary" id="feature-record" role="tabpanel" aria-labelledby="tab-record" tabindex="0">
+              <p>选一个分类，马上开始计时。随时暂停、结束或补记。用支持灵动岛的 iPhone，还能在实时活动中结束计时或切换近期分类。</p>
+            </div>
+            <div class="preview-summary" id="feature-review" role="tabpanel" aria-labelledby="tab-review" tabindex="0" hidden>
+              <p>从明细、周时间轴和小时格回看每段记录。按日、周、月查看总时长、分类占比和投入变化。</p>
+            </div>
+            <div class="preview-summary" id="feature-goal" role="tabpanel" aria-labelledby="tab-goal" tabindex="0" hidden>
+              <p>为学习、运动或日常习惯设定周期时长目标，查看本期进度与过去几个周期的达成情况。</p>
+            </div>
+            <div class="preview-summary" id="feature-days" role="tabpanel" aria-labelledby="tab-days" tabindex="0" hidden>
+              <p>为值得期待的日子设置倒数与提醒。把日历、待办和时间线放在同一个详情页，随时回看准备进度。</p>
+            </div>
+          </div>
+        </div>
+        <figure class="app-preview" aria-label="沙漏实际界面，使用示例数据">
+          <div class="screen-frame">
+            <img id="screen-record" src="images/sands/record.webp" width="768" height="1669" fetchpriority="low" decoding="async" alt="记录页，学习正在计时，下方显示分类和补记按钮">
+            <img id="screen-review" src="images/sands/review.webp" width="768" height="1669" fetchpriority="low" decoding="async" alt="统计页，显示一周投入、每日柱状图和分类占比" hidden>
+            <img id="screen-goal" src="images/sands/goal.webp" width="768" height="1669" fetchpriority="low" decoding="async" alt="目标详情页，显示本周学习进度和过去各周期时长" hidden>
+            <img id="screen-days" src="images/sands/days.webp" width="768" height="1669" fetchpriority="low" decoding="async" alt="重要日子的详情页，显示作品集交稿倒数、日历、待办和时间线入口" hidden>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="immersive" aria-labelledby="immersive-title">
+      <div class="wrap immersive-layout">
+        <div class="immersive-copy">
+          <h2 id="immersive-title">沉浸计时</h2>
+          <p>让流沙、雨声或海浪陪你专注一会儿。选择喜欢的场景，也可以静音。</p>
+        </div>
+        <div class="immersive-media">
+          <div class="screen-frame">
+            <img src="images/sands/immersive.webp" width="768" height="1669" loading="lazy" alt="经典流沙沉浸模式，计时和暂停按钮显示在沙漏场景上">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="brand footer-brand" href="/" aria-label="沙漏首页">
+        <img src="favicon.png" alt="" width="32" height="32">
+        沙漏
+      </a>
+      <nav aria-label="帮助和隐私">
+        <a href="sands/">技术支持</a>
+        <a href="sands/privacy.html">隐私政策</a>
+      </nav>
+      <a class="secondary-app" href="target_day/targetday.html">
+        TargetDay <span>Coming Soon</span>
+      </a>
+    </div>
+  </footer>
 </body>
 </html>
